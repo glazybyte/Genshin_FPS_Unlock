@@ -1,0 +1,29 @@
+# Build outputs (rebuilt by compile.txt / CI)
+*.o
+*.obj
+*.dll
+*.exe
+*.lib
+*.a
+*.pdb
+*.ilk
+*.exp
+
+# Runtime logs written by payload.dll
+payload_log*.txt
+cpp-sheet/
+
+# Editor and OS files
+.vscode/
+.idea/
+.vs/
+*.lnk
+Thumbs.db
+desktop.ini
+.DS_Store
+*copy*.cpp
+*.bak
+*.tmp
+*.orig
+test/
+a.exe

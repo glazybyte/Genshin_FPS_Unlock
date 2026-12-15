@@ -1,0 +1,8 @@
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+# 1) build the DLL FIRST, because resource.rc embeds payload.dll
+C:\msys64\ucrt64\bin\g++ -shared -o payload.dll payload.cpp -static -static-libgcc -static-libstdc++ -s
+# 2) then compile resources (embeds the fresh payload.dll)
+C:\msys64\ucrt64\bin\windres.exe app.rc -O coff -o app.o
+C:\msys64\ucrt64\bin\windres.exe resource.rc -O coff -o resource.o
+# 3) then the exe
+C:\msys64\ucrt64\bin\g++ unlocker.cpp resource.o app.o -o Genshin_FPS_unlock.exe -lcomdlg32 -static -static-libgcc -static-libstdc++
